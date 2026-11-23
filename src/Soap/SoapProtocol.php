@@ -34,7 +34,7 @@ class SoapProtocol extends AbstractProtocol
         $server = new SoapServer();
 
         $server->setOptions([
-            'cache_wsdl' => ini_get('soap.wsdl_cache_enabled') ? ini_get('soap.wsdl_cache') : \WSDL_CACHE_NONE,
+            'cache_wsdl' => (int) (ini_get('soap.wsdl_cache_enabled') ? ini_get('soap.wsdl_cache') : \WSDL_CACHE_NONE),
             'document'   => $request->attributes->get('style', 'rpc-encoded'),
             'wsdl'       => empty($this->options[self::INTERNAL_WSDL])
                 ? $request->getApiUri() . '?wsdl'
